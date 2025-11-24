@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <header>
+            <h1>NEON SNAKE</h1>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">LEVEL</span>
+                    <span id="level">1</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">HIGH SCORE</span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div id="start-screen" class="overlay">
+                <h2>READY?</h2>
+                <p>Use Arrow Keys or WASD to move</p>
+                <button id="start-btn">START GAME</button>
+            </div>
+            <div id="level-up-screen" class="overlay hidden">
+                <h2>LEVEL COMPLETE!</h2>
+                <p>Great job! Get ready for speed.</p>
+                <button id="next-level-btn">NEXT LEVEL</button>
+            </div>
+            <div id="victory-screen" class="overlay hidden">
+                <h2>YOU WIN!</h2>
+                <p>You conquered all 10 levels!</p>
+                <p>Final Score: <span id="victory-score">0</span></p>
+                <button id="play-again-btn">PLAY AGAIN</button>
+            </div>
+            <div id="game-over-screen" class="overlay hidden">
+                <h2>GAME OVER</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="restart-btn">TRY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
