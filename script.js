@@ -14,6 +14,12 @@ const playAgainBtn = document.getElementById('play-again-btn');
 const finalScoreElement = document.getElementById('final-score');
 const victoryScoreElement = document.getElementById('victory-score');
 
+// Mobile Controls
+const btnUp = document.getElementById('btn-up');
+const btnDown = document.getElementById('btn-down');
+const btnLeft = document.getElementById('btn-left');
+const btnRight = document.getElementById('btn-right');
+
 // Game Constants
 const GRID_SIZE = 20;
 const TILE_COUNT = canvas.width / GRID_SIZE;
@@ -50,6 +56,19 @@ startBtn.addEventListener('click', startGame);
 restartBtn.addEventListener('click', startGame);
 nextLevelBtn.addEventListener('click', startNextLevel);
 playAgainBtn.addEventListener('click', startGame);
+
+// Mobile Control Listeners
+btnUp.addEventListener('click', () => setDirection(0, -1));
+btnDown.addEventListener('click', () => setDirection(0, 1));
+btnLeft.addEventListener('click', () => setDirection(-1, 0));
+btnRight.addEventListener('click', () => setDirection(1, 0));
+
+// Touch support (prevent double firing if both click and touch exist, but simple click is usually enough)
+// Adding touchstart for faster response
+btnUp.addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(0, -1); });
+btnDown.addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(0, 1); });
+btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(-1, 0); });
+btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(1, 0); });
 
 function initGame() {
     snake = [
@@ -220,24 +239,42 @@ function changeDirection(event) {
     const D_KEY = 68;
 
     const keyPressed = event.keyCode;
+
+    if (keyPressed === LEFT_KEY || keyPressed === A_KEY) {
+        setDirection(-1, 0);
+    }
+    if (keyPressed === UP_KEY || keyPressed === W_KEY) {
+        setDirection(0, -1);
+    }
+    if (keyPressed === RIGHT_KEY || keyPressed === D_KEY) {
+        setDirection(1, 0);
+    }
+    if (keyPressed === DOWN_KEY || keyPressed === S_KEY) {
+        setDirection(0, 1);
+    }
+}
+
+function setDirection(newDx, newDy) {
+    if (!isGameRunning) return;
+
     const goingUp = dy === -1;
     const goingDown = dy === 1;
     const goingRight = dx === 1;
     const goingLeft = dx === -1;
 
-    if ((keyPressed === LEFT_KEY || keyPressed === A_KEY) && !goingRight) {
+    if (newDx === -1 && !goingRight) {
         dx = -1;
         dy = 0;
     }
-    if ((keyPressed === UP_KEY || keyPressed === W_KEY) && !goingDown) {
+    if (newDy === -1 && !goingDown) {
         dx = 0;
         dy = -1;
     }
-    if ((keyPressed === RIGHT_KEY || keyPressed === D_KEY) && !goingLeft) {
+    if (newDx === 1 && !goingLeft) {
         dx = 1;
         dy = 0;
     }
-    if ((keyPressed === DOWN_KEY || keyPressed === S_KEY) && !goingUp) {
+    if (newDy === 1 && !goingUp) {
         dx = 0;
         dy = 1;
     }
